@@ -1,21 +1,31 @@
-import Hero from "@/components/hero/Hero";
-import Arc from "@/components/sections/Arc";
-import VectorChapter from "@/components/sections/VectorChapter";
-import TrilletChapter from "@/components/sections/TrilletChapter";
-import StagesStrip from "@/components/sections/StagesStrip";
-import Testimonial from "@/components/sections/Testimonial";
-import Contact from "@/components/sections/Contact";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Work from "@/components/Work";
+import Toolkit from "@/components/Toolkit";
+import Capabilities from "@/components/Capabilities";
+import Marquee from "@/components/Marquee";
+import Stage from "@/components/Stage";
+import Testimonial from "@/components/Testimonial";
+import Faq from "@/components/Faq";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Arc />
-      <VectorChapter />
-      <TrilletChapter />
-      <StagesStrip />
-      <Testimonial />
+    <>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Marquee />
+        <About />
+        <Capabilities />
+        <Work />
+        <Toolkit />
+        <Stage />
+        <Testimonial />
+        <Faq />
+      </main>
       <Contact />
-    </main>
+    </>
   );
 }

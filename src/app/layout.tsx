@@ -1,142 +1,109 @@
-import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/cursor/CustomCursor";
-import SmoothScroll from "@/components/smooth-scroll/SmoothScroll";
-import ScrollProgress from "@/components/ui/ScrollProgress";
+import { site } from "@/lib/site";
+import { buildJsonLd } from "@/lib/schema";
+import RevealObserver from "@/components/RevealObserver";
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const siteUrl = "https://isaamansari.com";
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Isaam Ansari",
-  description:
-    "Isaam Ansari is Head of Engineering at Trillet AI and Engineering Lead at VECTOR AI — building agentic voice AI platforms for enterprise clients in healthcare, finance, banking, and government. Based in Abu Dhabi, UAE.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
   keywords: [
     "Isaam Ansari",
+    "Isaam",
+    "isaamansari",
     "Head of Engineering",
     "Trillet AI",
     "VECTOR AI",
+    "Engineering leader",
+    "AI products",
     "Voice AI",
     "Agentic AI",
-    "AI Engineering",
     "Abu Dhabi",
-    "Software Engineering Leadership",
-    "Product Engineering",
   ],
-  authors: [{ name: "Isaam Ansari", url: siteUrl }],
-  creator: "Isaam Ansari",
-  publisher: "Isaam Ansari",
+  alternates: { canonical: "/" },
   icons: {
     icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    apple: "/apple-touch-icon.png",
-    other: [
-      { rel: "manifest", url: "/site.webmanifest" },
-    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
-  },
-  alternates: {
-    canonical: siteUrl,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     type: "profile",
-    firstName: "Isaam",
-    lastName: "Ansari",
+    firstName: site.givenName,
+    lastName: site.familyName,
     username: "isaam",
-    title: "Isaam Ansari",
-    description:
-      "Head of Engineering at Trillet AI. Building agentic voice AI for enterprise in healthcare, finance, banking, and government. Engineering Lead at VECTOR AI.",
-    url: siteUrl,
-    siteName: "Isaam Ansari",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Isaam Ansari - Head of Engineering",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Isaam Ansari",
-    description:
-      "Head of Engineering at Trillet AI. Building agentic voice AI for enterprise.",
-    images: ["/og-image.png"],
+    title: site.title,
+    description: site.description,
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Isaam Ansari",
-  url: siteUrl,
-  image: `${siteUrl}/og-image.png`,
-  jobTitle: "Head of Engineering",
-  worksFor: {
-    "@type": "Organization",
-    name: "Trillet AI",
-    url: "https://trillet.ai",
-  },
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "National University of Computer and Emerging Sciences",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Abu Dhabi",
-    addressCountry: "UAE",
-  },
-  sameAs: [
-    "https://linkedin.com/in/isaam",
-    "https://github.com/Is44m",
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EEECE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0F0D" },
   ],
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Voice AI",
-    "Agentic AI",
-    "Software Engineering",
-    "Engineering Leadership",
-    "Product Development",
-  ],
-  description:
-    "Head of Engineering at Trillet AI and Engineering Lead at VECTOR AI. Building agentic voice AI platforms deployed in enterprise healthcare, finance, banking, and government. Based in Abu Dhabi, UAE.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={spaceGrotesk.variable}>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${mono.variable}`}>
       <head>
+        {/* Flag JS before paint so reveal animations never hide content from no-JS readers or crawlers */}
+        {/* Theme = actual daylight in Abu Dhabi (or the visitor's 12-hour skip this session). Runs before paint: no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var r=document.documentElement;r.classList.add('js');var t='light';try{t=sessionStorage.getItem('theme');if(!t){var h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Dubai'}).format(new Date());t=h>=6&&h<18?'light':'dark'}}catch(e){}r.dataset.theme=t||'light'})()` }} />
+        <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
         />
       </head>
       <body>
-        <ScrollProgress />
-        <SmoothScroll>
-          <CustomCursor />
-          {children}
-        </SmoothScroll>
+        <a href="#main" className="skip">Skip to content</a>
+        {children}
+        <RevealObserver />
       </body>
     </html>
   );
