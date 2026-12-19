@@ -16,7 +16,7 @@ export const site = {
     "Isaam Ansari is an engineering leader in Abu Dhabi who builds AI products and the teams that ship them. Head of Engineering at Trillet AI, with roots at VECTOR AI.",
   bio:
     "Isaam Ansari is an engineering leader based in Abu Dhabi, UAE, who builds AI products and the teams that ship them. Isaam is Head of Engineering at Trillet AI, an agentic voice AI platform used by enterprises in healthcare, finance, banking and government, and Engineering Lead at VECTOR AI in Islamabad, where Isaam joined as a product researcher in 2023.",
-  email: "isaama@trillet.ai",
+  email: "hi@isaamansari.com",
   cal: "https://cal.com/isaama",
   linkedin: "https://www.linkedin.com/in/isaam",
   github: "https://github.com/Is44m",
@@ -197,7 +197,7 @@ export const faqs = [
   },
   {
     q: "Where are you based?",
-    a: "Abu Dhabi. I still work closely with teams in Pakistan, where I started out at VECTOR in Islamabad.",
+    a: "Abu Dhabi, UAE. Happy to meet in person if you're around, or anywhere over a call.",
   },
   {
     q: "What do you like working on?",
@@ -205,7 +205,7 @@ export const faqs = [
   },
   {
     q: "Can we work together?",
-    a: "Probably. Hiring, investing, advising, building, or just comparing notes. Email isaama@trillet.ai or book 30 minutes at cal.com/isaama.",
+    a: "Let's find out. Whether it's a role, an investment, advice or something you're building, email hi@isaamansari.com or book 30 minutes at cal.com/isaama.",
   },
 ];
 
